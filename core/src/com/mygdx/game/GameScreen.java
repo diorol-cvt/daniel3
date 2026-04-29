@@ -19,7 +19,7 @@ public class GameScreen implements Screen {
     GameSession session;
     ArrayList<TrashObject> trash = new ArrayList<>();
     ArrayList<BulletObject> bullets = new ArrayList<>();
-    ArrayList<HealthPackObject> healthPacks = new ArrayList<>();
+    ArrayList<BombObject> healthPacks = new ArrayList<>();
     MovingBackground bg;
     Texture menuTexture;
     float menuX, menuY, menuW, menuH;
@@ -54,7 +54,7 @@ public class GameScreen implements Screen {
         if (!isPaused && session.isGameStarted() && session.lives > 0) {
 
             if (session.shouldSpawnTrash()) trash.add(new TrashObject(game.world));
-            if (session.shouldSpawnHealthPack()) healthPacks.add(new HealthPackObject(game.world));
+            if (session.shouldSpawnHealthPack()) healthPacks.add(new BombObject(game.world));
             if (session.needToShoot()) {
                 bullets.add(new BulletObject(ship.getX(), ship.getY() + ship.getHeight() / 2, game.world));
                 game.audioManager.shootSound.play();
@@ -83,7 +83,7 @@ public class GameScreen implements Screen {
 
 
             for (int i = 0; i < healthPacks.size(); i++) {
-                HealthPackObject h = healthPacks.get(i);
+                BombObject h = healthPacks.get(i);
                 if (h.isCollected || !h.isInFrame()) {
                     if (h.getBody() != null) game.world.destroyBody(h.getBody());
                     healthPacks.remove(i);
@@ -103,7 +103,7 @@ public class GameScreen implements Screen {
 
         bg.draw(game.batch);
         for (TrashObject t : trash) t.draw(game.batch);
-        for (HealthPackObject h : healthPacks) h.draw(game.batch);
+        for (BombObject h : healthPacks) h.draw(game.batch);
         ship.draw(game.batch);
         for (BulletObject b : bullets) b.draw(game.batch);
         game.batch.draw(menuTexture, menuX, menuY, menuW, menuH);
@@ -122,13 +122,11 @@ public class GameScreen implements Screen {
 
         if (session.lives <= 0) {
             session.endGame();
-            game.setScreen(new MenuScreen(game));
+            game.setScreen(new GameOverScreen(game));
         }
     }
 
     private void handleInput() {
-        if (!Gdx.input.isTouched()) return;
-
         Vector3 touch = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
         game.camera.unproject(touch);
 
@@ -139,25 +137,20 @@ public class GameScreen implements Screen {
         if (!isPaused && worldX >= menuX && worldX <= menuX + menuW &&
                 worldY >= menuY && worldY <= menuY + menuH) {
             isPaused = true;
-            return;
         }
 
 
         if (isPaused) {
             if (btnResume.isHit(worldX, worldY)) {
                 isPaused = false;
-                return;
             }
             if (btnMusicToggle.isHit(worldX, worldY)) {
                 game.audioManager.toggleMusic();
                 btnMusicToggle.setText("MUSIC: " + (game.audioManager.isMusicOn ? "ON" : "OFF"));
-                return;
             }
             if (btnExitToMenu.isHit(worldX, worldY)) {
                 game.setScreen(new MenuScreen(game));
-                return;
             }
-            return;
         }
 
 
@@ -180,6 +173,6 @@ public class GameScreen implements Screen {
         btnExitToMenu.dispose();
         for (TrashObject t : trash) t.dispose();
         for (BulletObject b : bullets) b.dispose();
-        for (HealthPackObject h : healthPacks) h.dispose();
+        for (BombObject h : healthPacks) h.dispose();
     }
 }

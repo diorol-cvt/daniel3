@@ -44,8 +44,7 @@ public class Buton {
 
 
     public boolean isHit(float tx, float ty) {
-        float realY = ty;
-        return tx >= x && tx <= x + width && realY >= y && realY <= y + height;
+        return tx >= x && tx <= x + width && ty >= y && ty <= y + height;
     }
 
 

@@ -38,7 +38,7 @@ public class MenuScreen implements Screen {
 
 
         float y = GameSettings.SCREEN_HEIGHT - 50;
-        game.font.draw(game.batch, "--- TOP 7 RECORDS ---", 250, y);
+        game.font.draw(game.batch, "--- TOP 7 RECORDS ---", 200, y);
         y -= 40;
         for (int i = 0; i < Math.min(records.size(), 7); i++) {
             game.font.draw(game.batch, (i + 1) + ". " + records.get(i), 300, y);

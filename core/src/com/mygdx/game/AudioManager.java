@@ -47,11 +47,6 @@ public class AudioManager {
         applyMusicSettings();
     }
 
-    public void toggleSound() {
-        isSoundOn = !isSoundOn;
-        MemoryManager.saveSoundSettings(isSoundOn);
-    }
-
     public void dispose() {
         if (backgroundMusic != null) {
             backgroundMusic.stop();

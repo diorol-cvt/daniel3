@@ -10,9 +10,8 @@ public class GameOverScreen implements Screen {
     MyGdxGame game;
     int score;
 
-    public GameOverScreen(MyGdxGame game, int score) {
+    public GameOverScreen(MyGdxGame game) {
         this.game = game;
-        this.score = score;
     }
 
     @Override

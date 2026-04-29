@@ -2,7 +2,6 @@ package com.mygdx.game.managers;
 
 import com.badlogic.gdx.physics.box2d.*;
 import com.mygdx.game.GameSession;
-import com.mygdx.game.GameSettings;
 import com.mygdx.game.objects.*;
 import com.mygdx.game.AudioManager;
 
@@ -20,29 +19,25 @@ public class MyContactListener implements ContactListener {
         Object a = contact.getFixtureA().getBody().getUserData();
         Object b = contact.getFixtureB().getBody().getUserData();
 
-        // Пуля + Мусор
         if (a instanceof BulletObject && b instanceof TrashObject)
             handle((BulletObject) a, (TrashObject) b);
         else if (a instanceof TrashObject && b instanceof BulletObject)
-            handle((BulletObject) b, (TrashObject) a);
+                handle((BulletObject) b, (TrashObject) a);
 
-            // Корабль + Мусор
         else if (a instanceof ShipObject && b instanceof TrashObject)
-            handle((ShipObject) a, (TrashObject) b);
+            handle((TrashObject) b);
         else if (a instanceof TrashObject && b instanceof ShipObject)
-            handle((ShipObject) b, (TrashObject) a);
+            handle((TrashObject) a);
 
-            // Корабль + Аптечка
-        else if (a instanceof ShipObject && b instanceof HealthPackObject)
-            handle((ShipObject) a, (HealthPackObject) b);
-        else if (a instanceof HealthPackObject && b instanceof ShipObject)
-            handle((ShipObject) b, (HealthPackObject) a); 
+        else if (a instanceof ShipObject && b instanceof BombObject)
+            handle((BombObject) b);
+        else if (a instanceof BombObject && b instanceof ShipObject)
+            handle((BombObject) a);
 
-            // Пуля + Аптечка
-        else if (a instanceof BulletObject && b instanceof HealthPackObject)
-            handle((BulletObject) a, (HealthPackObject) b);
-        else if (a instanceof HealthPackObject && b instanceof BulletObject)
-            handle((BulletObject) b, (HealthPackObject) a);
+        else if (a instanceof BulletObject && b instanceof BombObject)
+            handle((BulletObject) a, (BombObject) b);
+        else if (a instanceof BombObject && b instanceof BulletObject)
+            handle((BulletObject) b, (BombObject) a);
     }
 
     void handle(BulletObject b, TrashObject t) {
@@ -56,7 +51,7 @@ public class MyContactListener implements ContactListener {
         }
     }
 
-    void handle(ShipObject s, TrashObject t) {
+    void handle(TrashObject t) {
         if (!t.wasHit) {
             t.wasHit = true;
             session.lives--;
@@ -68,15 +63,10 @@ public class MyContactListener implements ContactListener {
     }
 
 
-    void handle(ShipObject s, HealthPackObject h) {
+    void handle(BombObject h) {
         if (!h.isCollected) {
             h.isCollected = true;
-            session.lives++;
-
-
-            if (session.lives > GameSettings.MAX_LIVES) {
-                session.lives = GameSettings.MAX_LIVES;
-            }
+            session.lives -= 3;
 
             System.out.println("Health pack collected! Lives: " + session.lives);
 
@@ -84,7 +74,7 @@ public class MyContactListener implements ContactListener {
         }
     }
 
-    void handle(BulletObject b, HealthPackObject h) {
+    void handle(BulletObject b, BombObject h) {
         if (!h.isCollected && !b.wasHit) {
             h.isCollected = true;
             b.wasHit = true;

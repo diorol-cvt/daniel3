@@ -65,21 +65,8 @@ public class GameSession {
         }
     }
 
-
-    public void onShipHit() {
-
-    }
-
-
-    public void onHealthPackCollected() {
-
-        if (lives > GameSettings.MAX_LIVES) {
-            lives = GameSettings.MAX_LIVES;
-        }
-    }
-
     public int getScore() {
-        return destructedTrashNumber * 1;
+        return destructedTrashNumber;
     }
 
     public void endGame() {
