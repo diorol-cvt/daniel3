@@ -13,7 +13,7 @@ public class BombObject extends GameObject {
                 GameSettings.Bomb_WIDTH / 2f + 40 + new Random().nextInt(GameSettings.SCREEN_WIDTH - 80 - GameSettings.Bomb_WIDTH),
                 GameSettings.SCREEN_HEIGHT + GameSettings.Bomb_HEIGHT / 2f,
                 GameSettings.Bomb_WIDTH, GameSettings.Bomb_HEIGHT,
-                GameResources.HEALTH_PACK_IMG_PATH, GameSettings.CATEGORY_HEALTH_PACK, world
+                GameResources.BOMB_IMG_PATH, GameSettings.CATEGORY_HEALTH_PACK, world
         );
         setLinearVelocity(0, -GameSettings.Bomb_SPEED);
     }

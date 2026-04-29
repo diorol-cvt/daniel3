@@ -6,7 +6,6 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
-import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.physics.box2d.World;
 import com.mygdx.game.AudioManager;
 import com.mygdx.game.GameSettings;
@@ -16,7 +15,6 @@ public class MyGdxGame extends Game {
 	public SpriteBatch batch;
 	public OrthographicCamera camera;
 	public World world;
-	public Vector3 touch = new Vector3();
 	public BitmapFont font;
 	public AudioManager audioManager;
 	private float accumulator = 0;

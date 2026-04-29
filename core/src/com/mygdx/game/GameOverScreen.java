@@ -8,7 +8,7 @@ import com.mygdx.game.managers.MyGdxGame;
 
 public class GameOverScreen implements Screen {
     MyGdxGame game;
-    int score;
+    GameSession session;
 
     public GameOverScreen(MyGdxGame game) {
         this.game = game;
@@ -17,14 +17,14 @@ public class GameOverScreen implements Screen {
     @Override
     public void render(float delta) {
         if (Gdx.input.justTouched()) {
-            game.setScreen(new GameScreen(game));
+            game.setScreen(new MenuScreen(game));
         }
         ScreenUtils.clear(Color.BLACK);
         game.camera.update();
         game.batch.setProjectionMatrix(game.camera.combined);
         game.batch.begin();
         game.font.draw(game.batch, "GAME OVER", GameSettings.SCREEN_WIDTH / 2f - 100, GameSettings.SCREEN_HEIGHT / 2f);
-        game.font.draw(game.batch, "SCORE: " + score, GameSettings.SCREEN_WIDTH / 2f - 80, GameSettings.SCREEN_HEIGHT / 2f - 100);
+        game.font.draw(game.batch, "SCORE: " + session.getScore(), GameSettings.SCREEN_WIDTH / 2f - 80, GameSettings.SCREEN_HEIGHT / 2f - 100);
         game.font.draw(game.batch, "TAP TO MENU", GameSettings.SCREEN_WIDTH / 2f - 100, GameSettings.SCREEN_HEIGHT / 2f - 200);
         game.batch.end();
     }
